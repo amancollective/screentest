@@ -24,7 +24,7 @@ How it fits together:
 | `src/store.js` | Interviews, candidates and ratings, kept as JSON files. |
 | `src/media.js` | Where recordings live: a folder on your server, or an S3-compatible bucket. |
 | `src/s3.js` | A small S3 client: signs requests to S3, R2, B2, MinIO and others. No SDK. |
-| `src/handler.js` | The HTTP routes: the hiring team's pages behind a password, and each candidate's private link. |
+| `server.mjs` | The HTTP routes: the hiring team's pages behind a password, and each candidate's private link. |
 | `src/retention.js` | Deletes recordings after the number of days you choose. |
 | `site/app/` | The hiring team's pages: interviews, invites, watching and rating. |
 | `site/take/` | The candidate's page: camera check, questions, recording and upload. |
