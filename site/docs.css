@@ -1,0 +1,23 @@
+@font-face { font-family: 'Fraunces'; src: url('fonts/fraunces.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Onest'; src: url('fonts/onest.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root { --blush: #FFEEF1; --card: #FFFAFB; --ink: #2E0A14; --body: #6B3A47; --line: #F5D3DA; --red: #E0244E; --red-d: #C51C42; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--blush); color: var(--ink); font: 17px/1.6 Onest, system-ui, sans-serif; }
+a { color: var(--red-d); text-underline-offset: 3px; }
+code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; background: #FFE3E8; padding: 1px 5px; border-radius: 4px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 24px; max-width: 1000px; margin: 0 auto; }
+.logo { height: 30px; width: auto; }
+.top nav { display: flex; gap: 20px; flex-wrap: wrap; } .top nav a { color: var(--body); text-decoration: none; font-weight: 600; }
+main { max-width: 860px; margin: 0 auto; padding: 0 24px 48px; }
+.hero { padding: 28px 0 24px; border-bottom: 1px solid var(--line); }
+h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; }
+h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; }
+h2 { font-size: 27px; margin: 40px 0 10px; }
+p, li { color: var(--body); } li { margin: 10px 0; } li b { color: var(--ink); }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.btn { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 10px; border: 1px solid #EBB9C4; background: var(--card); color: var(--ink); font-weight: 700; text-decoration: none; }
+.btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.primary:hover { background: var(--red-d); }
+.shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); margin-top: 24px; }
+.foot { border-top: 1px solid var(--line); text-align: center; color: var(--body); font-size: 14px; padding: 24px; }

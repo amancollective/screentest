@@ -1,0 +1,33 @@
+{
+  "name": "screentest",
+  "version": "1.0.0",
+  "description": "One-way video interviews you host yourself. Candidates record their answers in the browser, on their own time; you watch, rate and shortlist. Recordings stay on your server or your own storage bucket.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/screentest",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/screentest.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/screentest/issues"
+  },
+  "keywords": [
+    "hiring",
+    "video-interview",
+    "recruiting",
+    "async",
+    "self-hosted",
+    "privacy"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

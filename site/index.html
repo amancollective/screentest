@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screentest: one-way video interviews you host yourself</title>
+  <meta name="description" content="Candidates record their answers on video, in their own time, in the browser. You watch, rate and shortlist. Free, open source, and the recordings stay on your own server or storage bucket.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Screentest" class="logo" width="134" height="30">
+    <nav><a href="take/#demo">Try the candidate side</a><a href="#install">Install</a><a href="https://github.com/amancollective/screentest">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Skip the first round of phone screens.</h1>
+      <p>Screentest sends each candidate a private link. They answer your questions on camera, in their own time, with a moment to think before each one. You watch the answers when it suits you, rate them, and shortlist the people worth a call.</p>
+      <p class="cta"><a class="btn primary" href="take/#demo">Try it as a candidate</a><a class="btn" href="https://github.com/amancollective/screentest#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="The hiring team's page in Screentest: a candidate's two recorded answers with star ratings, notes, and buttons to shortlist or pass." width="1200" height="760">
+    </section>
+
+    <section>
+      <h2>What it does</h2>
+      <ul>
+        <li><b>Questions you write.</b> Up to 10, each with thinking time and a time limit. Choose whether candidates can record an answer again.</li>
+        <li><b>Nothing to install for candidates.</b> They open the link in Chrome, Edge, Firefox or Safari, on a laptop or a phone, and record in the browser.</li>
+        <li><b>Fair and clear.</b> Before the camera turns on, candidates see how many questions there are, how long it takes, who will watch, and when the recordings are deleted.</li>
+        <li><b>Watch, rate, decide.</b> Play each answer, give it one to five stars, add notes, and mark each candidate shortlisted or not a fit.</li>
+        <li><b>Your data stays yours.</b> Recordings live on your own server or in your own S3-compatible bucket (Amazon S3, Cloudflare R2, Backblaze B2 and others) and are deleted after 90 days, or the number you choose.</li>
+      </ul>
+    </section>
+
+    <section id="install">
+      <h2>Install it</h2>
+      <p>Screentest is a small Node app with no dependencies. Run it on a server you already have, with Docker, or on Render. The <a href="https://github.com/amancollective/screentest#install-it">README</a> walks through each, including how to connect a storage bucket.</p>
+    </section>
+
+    <section>
+      <h2>Want help?</h2>
+      <p>Screentest is made by Aman Dudeja. To get it set up for your hiring, or a screening process built around your roles, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Screentest is open source under the AGPL-3.0 licence.</footer>
+</body>
+</html>

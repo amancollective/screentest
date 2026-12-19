@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Screentest</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top"><img src="../logo.svg" alt="Screentest" class="logo" width="134" height="30"><span id="storage" class="storage mono"></span></header>
+  <div class="layout">
+    <aside class="side" aria-labelledby="iv-h">
+      <div class="side-head"><h2 id="iv-h">Interviews</h2><button class="btn small" id="new-interview" type="button">New interview</button></div>
+      <ul id="interviews" class="list"></ul>
+    </aside>
+    <main id="main" class="main">
+      <section id="empty" class="card"><h1>Welcome to Screentest</h1><p class="quiet">Create an interview: a few questions candidates answer on video, in their own time. Then invite candidates and send each one their private link.</p></section>
+
+      <form id="iv-form" class="card" hidden novalidate>
+        <h1 id="iv-form-title">New interview</h1>
+        <label>Title <input name="title" maxlength="120" placeholder="The job title, like Customer support lead"></label>
+        <label>Welcome message <span class="hint">optional, shown before the first question</span><textarea name="intro" rows="3" maxlength="2000"></textarea></label>
+        <h2>Questions</h2>
+        <ol id="q-list" class="q-list"></ol>
+        <button class="btn small" id="add-q" type="button">Add a question</button>
+        <label class="inline">Retakes per answer
+          <select name="retakes"><option value="0">None</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select>
+        </label>
+        <label class="check"><input type="checkbox" name="closed"> Closed: candidates can't start or finish</label>
+        <p id="iv-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button class="btn primary" type="submit">Save interview</button>
+          <button class="btn" type="button" id="iv-cancel">Cancel</button>
+          <button class="btn danger" type="button" id="iv-delete" hidden>Delete interview</button>
+        </div>
+      </form>
+
+      <section id="iv-view" hidden>
+        <div class="card">
+          <div class="row-head"><h1 id="iv-title"></h1><button class="btn small" id="iv-edit" type="button">Edit questions</button></div>
+          <p id="iv-meta" class="quiet"></p>
+          <form id="invite" class="invite" novalidate>
+            <h2>Invite a candidate</h2>
+            <div class="invite-row">
+              <label>Name <input name="name" maxlength="120" required></label>
+              <label>Email <span class="hint">optional, for your records</span><input name="email" type="email" maxlength="200"></label>
+              <button class="btn primary" type="submit">Create link</button>
+            </div>
+            <p id="invite-error" class="error" role="alert" hidden></p>
+          </form>
+          <p id="new-link" class="new-link" hidden></p>
+        </div>
+        <div class="card">
+          <h2>Candidates</h2>
+          <div class="filters" role="group" aria-label="Show">
+            <button class="btn small" data-filter="all" aria-pressed="true" type="button">All</button>
+            <button class="btn small" data-filter="shortlist" aria-pressed="false" type="button">Shortlisted</button>
+            <button class="btn small" data-filter="new" aria-pressed="false" type="button">Not decided</button>
+            <button class="btn small" data-filter="no" aria-pressed="false" type="button">Not a fit</button>
+          </div>
+          <table class="table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Progress</th><th scope="col">Rating</th><th scope="col">Decision</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="cands"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cand-view" class="card" hidden>
+        <button class="btn small" id="back" type="button">Back to candidates</button>
+        <h1 id="c-name"></h1>
+        <p id="c-meta" class="quiet"></p>
+        <div id="answers" class="answers"></div>
+        <label>Notes <span class="hint">only your team sees these</span><textarea id="c-notes" rows="4"></textarea></label>
+        <div class="actions">
+          <button class="btn" data-status="shortlist" type="button">Shortlist</button>
+          <button class="btn" data-status="no" type="button">Not a fit</button>
+          <button class="btn" data-status="new" type="button">Undecided</button>
+          <button class="btn danger" id="c-delete" type="button">Delete candidate and recordings</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

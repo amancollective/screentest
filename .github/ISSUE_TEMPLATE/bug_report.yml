@@ -1,0 +1,33 @@
+name: Something's broken
+description: Screentest isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Creating an interview
+        - The candidate's recording page
+        - Watching and rating
+        - Storage (folder or bucket)
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say which browser and device the candidate or reviewer used. Never attach a recording or a candidate's details. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Node 22 on macOS, Docker on a VPS, Render

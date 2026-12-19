@@ -1,0 +1,29 @@
+# Lets "Deploy to Render" set up Screentest in a few clicks.
+# Interviews, candidates and recordings live on a disk, which needs one of
+# Render's paid plans: on the free plan everything would be lost on restart.
+# To keep recordings in a bucket instead, fill in the S3_ settings.
+services:
+  - type: web
+    name: screentest
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: screentest-data
+      mountPath: /var/data
+      sizeGB: 10
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SCREENTEST_PASSWORD
+        generateValue: true
+      - key: SCREENTEST_DATA_DIR
+        value: /var/data
+      - key: SCREENTEST_TRUST_PROXY
+        value: "1"
+      - key: SCREENTEST_COMPANY
+        sync: false
+      - key: SCREENTEST_KEEP_DAYS
+        value: "90"

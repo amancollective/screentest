@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Your video interview</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="take.css">
+</head>
+<body>
+  <header class="top"><img src="../logo.svg" alt="Screentest" class="logo" width="134" height="30"><span id="company" class="company"></span></header>
+  <main class="wrap">
+    <section id="loading" class="card"><p role="status">Loading your interview…</p></section>
+
+    <section id="problem" class="card" hidden><h1>Something's not right</h1><p id="problem-text"></p></section>
+
+    <section id="welcome" class="card" hidden aria-labelledby="w-title">
+      <h1 id="w-title"></h1>
+      <p id="w-intro" class="intro"></p>
+      <ul class="facts">
+        <li id="w-count"></li>
+        <li id="w-time"></li>
+        <li id="w-retakes"></li>
+      </ul>
+      <h2>Before you start</h2>
+      <ul class="facts">
+        <li>Your camera and microphone record only while an answer is being recorded. You'll see yourself the whole time.</li>
+        <li>Your answers are sent to <b id="w-who"></b> and seen only by their hiring team.</li>
+        <li id="w-keep"></li>
+        <li>Find a quiet spot with good light. Headphones help. Each answer is sent as soon as you choose to use it, so a dropped connection loses at most one answer.</li>
+      </ul>
+      <label class="check"><input type="checkbox" id="agree"> <span>I agree to be recorded on video for this interview.</span></label>
+      <p class="actions"><button class="btn primary" id="begin" type="button" disabled>Set up my camera</button></p>
+    </section>
+
+    <section id="camera" class="card" hidden aria-labelledby="c-title">
+      <h1 id="c-title">Check your camera</h1>
+      <p class="quiet">Make sure you can see and hear yourself clearly. Nothing is recorded yet.</p>
+      <video id="preview" class="video" autoplay muted playsinline></video>
+      <p id="camera-error" class="error" role="alert" hidden></p>
+      <p class="actions"><button class="btn primary" id="ready" type="button" disabled>I'm ready for the first question</button></p>
+    </section>
+
+    <section id="question" class="card" hidden aria-labelledby="q-title">
+      <p class="progress mono" id="q-progress"></p>
+      <h1 id="q-title" class="question-text"></h1>
+      <div class="stage">
+        <video id="live" class="video" autoplay muted playsinline></video>
+        <video id="replay" class="video" controls playsinline hidden></video>
+        <div id="badge" class="badge" hidden><span class="dot"></span><span id="badge-text"></span></div>
+      </div>
+      <p id="q-status" class="q-status" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn primary" id="record" type="button">Start recording now</button>
+        <button class="btn primary" id="stop" type="button" hidden>Stop recording</button>
+        <button class="btn primary" id="use" type="button" hidden>Use this answer</button>
+        <button class="btn" id="again" type="button" hidden>Record again</button>
+      </div>
+    </section>
+
+    <section id="done" class="card" hidden aria-labelledby="d-title">
+      <h1 id="d-title">Thank you!</h1>
+      <p>Your answers have been sent. You can close this page.</p>
+    </section>
+  </main>
+  <script src="take.js"></script>
+</body>
+</html>
